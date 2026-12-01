@@ -1867,8 +1867,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
   Visual: {fileID: 322022959}
-  jumpSpeed: 10
-  gravity: 14
+  jumpSpeed: 6
+  gravity: 10
 --- !u!1 &2016993299
 GameObject:
   m_ObjectHideFlags: 0
@@ -2200,7 +2200,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 1.025}
+  m_Offset: {x: 0, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -2210,7 +2210,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.05, y: 2.05}
+  m_Size: {x: 2, y: 0.5}
   m_EdgeRadius: 0
 --- !u!4 &2119643555
 Transform:
@@ -2295,7 +2295,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
   Visual: {fileID: 1613411651}
   jumpSpeed: 6
-  gravity: 14
+  gravity: 10
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
