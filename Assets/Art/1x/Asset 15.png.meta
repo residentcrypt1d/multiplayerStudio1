@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 59d517d71b45642ecb585a5a9a19396c
+guid: 4aee2a5d128f142018d34d1344cbb3bd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7237496282023183775
-    second: UICamera_0
+      213: 5100586705115029124
+    second: Asset 15_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UICamera_0
+      name: Asset 15_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 9354
-        height: 5270
+        width: 190
+        height: 342
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 16a3cc63a7f3f8b90800000000000000
-      internalID: -7237496282023183775
+      spriteID: 48e1670959ce8c640800000000000000
+      internalID: 5100586705115029124
       vertices: []
       indices: 
       edges: []

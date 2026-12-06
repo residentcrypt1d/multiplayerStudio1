@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 19a56594858f14eee88b32515aea904c
+guid: 7f7dab924b61247a4852ff542070b0a4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6682738439518977790
-    second: Ground_0
+      213: 8829389298851968010
+    second: Asset 23_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -49,14 +49,14 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 7
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 2
+  spritePivot: {x: 0.5, y: 1}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
-  spriteTessellationDetail: -1
+  spriteTessellationDetail: 0
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -113,33 +113,56 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Ground_0
+      name: Asset 23_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 4094
-        height: 1177
+        width: 86
+        height: 339
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: efe706e343bddbc50800000000000000
-      internalID: 6682738439518977790
+      spriteID: a04f4b589ca488a70800000000000000
+      internalID: 8829389298851968010
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
     customData: 
-    physicsShape: []
+    physicsShape:
+    - - {x: 167, y: 470}
+      - {x: 0, y: 678}
+      - {x: -167, y: 470}
+    - - {x: 13, y: -421}
+      - {x: 172, y: 457}
+      - {x: 161, y: 466}
+      - {x: 149, y: 458}
+      - {x: 0, y: -359}
+      - {x: -148, y: 458}
+      - {x: -161, y: 466}
+      - {x: -172, y: 457}
+      - {x: -14, y: -421}
+      - {x: -12, y: -502}
+      - {x: -94, y: -582}
+      - {x: -76, y: -599}
+      - {x: -11, y: -534}
+      - {x: -12, y: -671}
+      - {x: 0, y: -678}
+      - {x: 12, y: -672}
+      - {x: 12, y: -534}
+      - {x: 76, y: -599}
+      - {x: 94, y: -583}
+      - {x: 12, y: -503}
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 0
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
