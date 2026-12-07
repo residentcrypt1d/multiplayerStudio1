@@ -15,7 +15,18 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         IgnoreOtherPlayerCollisions();
-        GetComponent<Rigidbody2D>().linearVelocity = playerControl.MoveInput * moveSpeed;
+
+        if (TryGetComponent<PlayerPush>(out var playerPush))
+        {
+            GetComponent<Rigidbody2D>().linearVelocity =
+                playerPush.GetVelocity(playerControl.MoveInput, moveSpeed);
+        }
+        else
+        {
+            GetComponent<Rigidbody2D>().linearVelocity =
+                playerControl.MoveInput * moveSpeed;
+        }
+        
         GetComponent<PlayerJump>().Step();
     }
 
