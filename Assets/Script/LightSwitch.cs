@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class LightSwitch : MonoBehaviour
@@ -7,24 +8,55 @@ public class LightSwitch : MonoBehaviour
     public GameObject Cover;
     public GameObject Lamp;
     public Sprite LampOpen;
+    public GameObject Hint;
+    private PlayerControl playerControl;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Player0") && !collision.CompareTag("Player1"))
+        var enteringPlayer = collision.GetComponentInParent<PlayerControl>();
+
+        if (enteringPlayer == null)
             return;
 
-        SwitchOn = !SwitchOn;
+        playerControl = enteringPlayer;
 
-        if (Cover != null)
-            Cover.GetComponent<Animator>().SetBool("Open", SwitchOn);
+        if (Hint != null)
+            Hint.SetActive(true);
+    }
 
-        if (Lamp != null)
-            Lamp.GetComponent<SpriteRenderer>().sprite = LampOpen;
-    
-        foreach (GameObject light in Light)
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (playerControl == null ||
+            collision.GetComponentInParent<PlayerControl>() != playerControl)
+            return;
+
+        playerControl = null;
+
+        if (Hint != null)
+            Hint.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (playerControl != null)
         {
-            if (light != null)
-                light.SetActive(SwitchOn);
+            if (playerControl.InteractPressed)
+            {
+                SwitchOn = !SwitchOn;
+
+                if (Cover != null)
+                Cover.GetComponent<Animator>().SetBool("Open", SwitchOn);
+
+                if (Lamp != null)
+                Lamp.GetComponent<SpriteRenderer>().sprite = LampOpen;
+        
+                foreach (GameObject light in Light)
+                {
+                    if (light != null)
+                        light.SetActive(SwitchOn);
+                }
+            }
         }
     }
 }
+
