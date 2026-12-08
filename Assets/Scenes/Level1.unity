@@ -4559,8 +4559,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b90d6af360b648d6ba85053fe88708f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level
-  LightGoal: {fileID: 326173582}
-  ShadowGoal: {fileID: 980352261}
+  LightGoal: {fileID: 980352261}
+  ShadowGoal: {fileID: 326173582}
+  nextSceneName: Level2
 --- !u!4 &1797139599
 Transform:
   m_ObjectHideFlags: 0
