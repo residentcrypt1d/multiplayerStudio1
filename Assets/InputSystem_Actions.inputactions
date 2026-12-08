@@ -137,7 +137,7 @@
                 {
                     "name": "up",
                     "id": "fe37c2eb-8097-4f84-9948-301f248a92ed",
-                    "path": "<Keyboard>/upArrow",
+                    "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -148,7 +148,7 @@
                 {
                     "name": "down",
                     "id": "5bdbefa0-e322-4e0c-af10-42dee3958159",
-                    "path": "<Keyboard>/downArrow",
+                    "path": "<Keyboard>/k",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -159,7 +159,7 @@
                 {
                     "name": "left",
                     "id": "b8c44404-5055-4975-8c1a-ddb724fa6184",
-                    "path": "<Keyboard>/leftArrow",
+                    "path": "<Keyboard>/j",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -170,7 +170,7 @@
                 {
                     "name": "right",
                     "id": "18d9821d-06ce-4a14-b76e-31c9fb49d5bd",
-                    "path": "<Keyboard>/rightArrow",
+                    "path": "<Keyboard>/l",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
