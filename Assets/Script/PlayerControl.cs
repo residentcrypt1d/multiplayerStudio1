@@ -72,6 +72,7 @@ public void CheckShadow()
 
 private void Respawn()
 {
+    GameAudio.Instance?.PlayDeath(this);
     GetComponent<Rigidbody2D>().position = SpawnPoint;
     GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
 }

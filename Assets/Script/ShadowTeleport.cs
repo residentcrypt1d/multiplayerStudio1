@@ -70,6 +70,7 @@ public class ShadowTeleport : MonoBehaviour
             return false;
         }
         body.linearVelocity = Vector2.zero;
+        if (GameAudio.Instance != null) GameAudio.Instance.Play(GameAudio.Instance.Teleport);
         return true;
     }
 

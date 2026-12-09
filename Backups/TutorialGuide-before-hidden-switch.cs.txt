@@ -1,0 +1,82 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class TutorialGuide : MonoBehaviour
+{
+    public LightSwitch MiddleSwitch;
+    public LightSwitch LampSwitch;
+    public LevelManager Exit;
+    private PlayerControl lightPlayer, shadowPlayer;
+    private Rigidbody2D lightBody, shadowBody;
+    private Vector2 lightStart, shadowStart;
+    private GameObject lightMoveHint, shadowMoveHint, shadowJumpHint;
+    private bool lightMoved, shadowMoved, jumpLesson, jumped;
+    private bool wasAirborne;
+
+    private void Start()
+    {
+        foreach (var player in FindObjectsByType<PlayerControl>(FindObjectsSortMode.None))
+        {
+            if (player.CompareTag("Player0")) lightPlayer = player;
+            if (player.CompareTag("Player1")) shadowPlayer = player;
+        }
+        lightBody = lightPlayer.GetComponent<Rigidbody2D>();
+        shadowBody = shadowPlayer.GetComponent<Rigidbody2D>();
+        lightStart = lightBody.position;
+        shadowStart = shadowBody.position;
+        var canvasObject = new GameObject("Tutorial Prompts", typeof(Canvas), typeof(CanvasScaler));
+        canvasObject.transform.SetParent(transform, false);
+        var canvas = canvasObject.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 100;
+        var scaler = canvasObject.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.matchWidthOrHeight = .5f;
+        lightMoveHint = Prompt(canvas.transform, "WASD to move", .25f, 40);
+        shadowMoveHint = Prompt(canvas.transform, "I J K L to move", .75f, 40);
+        shadowJumpHint = Prompt(canvas.transform, "Right Shift to jump", .75f, 100);
+        shadowJumpHint.SetActive(false);
+        if (Exit != null) Exit.enabled = false;
+    }
+
+    private GameObject Prompt(Transform parent, string message, float x, float y)
+    {
+        var go = new GameObject(message, typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(parent, false);
+        var rect = (RectTransform)go.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(x, 0);
+        rect.pivot = new Vector2(.5f, 0);
+        rect.anchoredPosition = new Vector2(0, y);
+        rect.sizeDelta = new Vector2(390, 52);
+        go.GetComponent<Image>().color = new Color(0, 0, 0, .8f);
+        go.GetComponent<Image>().raycastTarget = false;
+        var label = new GameObject("Label", typeof(RectTransform), typeof(Text));
+        label.transform.SetParent(go.transform, false);
+        var labelRect = (RectTransform)label.transform;
+        labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+        var text = label.GetComponent<Text>();
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.text = message; text.fontSize = 28; text.color = Color.white;
+        text.alignment = TextAnchor.MiddleCenter; text.raycastTarget = false;
+        return go;
+    }
+
+    private void LateUpdate()
+    {
+        if (lightBody == null || shadowBody == null) return;
+        if (!lightMoved && lightPlayer.MoveInput.sqrMagnitude > 0 && Vector2.Distance(lightStart, lightBody.position) > .03f)
+        { lightMoved = true; lightMoveHint.SetActive(false); }
+        if (!shadowMoved && shadowPlayer.MoveInput.sqrMagnitude > 0 && Vector2.Distance(shadowStart, shadowBody.position) > .03f)
+        { shadowMoved = true; shadowMoveHint.SetActive(false); }
+        bool airborne = shadowPlayer.GetComponent<PlayerJump>().Height > 0;
+        if (!jumpLesson && MiddleSwitch != null && MiddleSwitch.SwitchOn)
+        { jumpLesson = true; shadowJumpHint.SetActive(true); }
+        if (jumpLesson && !jumped && airborne && !wasAirborne)
+        { jumped = true; shadowJumpHint.SetActive(false); }
+        wasAirborne = airborne;
+        if (Exit != null && MiddleSwitch != null && LampSwitch != null)
+            Exit.enabled = MiddleSwitch.SwitchOn && LampSwitch.SwitchOn;
+    }
+}

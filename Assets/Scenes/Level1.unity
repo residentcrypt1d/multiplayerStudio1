@@ -5644,10 +5644,69 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9748bdc857aef4387a4fdd3e8590358b, type: 3}
+--- !u!1 &7200000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7200000001}
+  - component: {fileID: 7200000002}
+  m_Layer: 0
+  m_Name: Game Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7200000001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7200000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7200000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7200000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9217ed820da412baf45cbfd98e39a02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudio
+  JumpLight: {fileID: 8300000, guid: 6d011164490d16c4bac99c8fbc87b286, type: 3}
+  JumpShadow: {fileID: 8300000, guid: cf58e914d106d6a4ca6c77e7c886d6f1, type: 3}
+  DeathLight: {fileID: 8300000, guid: 8a66f8ea544720f42a74aa91dd75ad34, type: 3}
+  DeathShadow: {fileID: 8300000, guid: eb02e398a18e0554cbf4c2dfe6632a60, type: 3}
+  ButtonSwitch: {fileID: 8300000, guid: ff20c9607c985ff40b61d45c12ce01ba, type: 3}
+  BlindsOpen: {fileID: 8300000, guid: 3d319d11122cbfc478d7ae57970e2827, type: 3}
+  BlindsClose: {fileID: 8300000, guid: b1be30579a4ed024ba4f3661c787de62, type: 3}
+  ShadowChange: {fileID: 8300000, guid: 951b1e79be069ab419d088b2770ab149, type: 3}
+  Teleport: {fileID: 8300000, guid: f9654072567c7a847bfa344cb1d1cc08, type: 3}
+  Rolling: {fileID: 8300000, guid: 24ef0bd596ebd9249ae621471dfe4101, type: 3}
+  Music: {fileID: 8300000, guid: b3ca87905936a5344a385e3705763ad1, type: 3}
+  EffectsVolume: 0.7
+  RollingVolume: 0.4
+  MusicVolume: 0.2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 7200000001}
   - {fileID: 708565177668643413}
   - {fileID: 8181016716970046837}
   - {fileID: 1875741893}
