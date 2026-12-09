@@ -36,6 +36,14 @@ public class PlayerPush : MonoBehaviour
         if (shelf == null || !shelf.CompareTag("Moveable") || shelf.attachedRigidbody == null)
             return input * moveSpeed;
 
+<<<<<<< Updated upstream
+=======
+        // Handle-only carts cannot be pushed from their other sides.
+        //var moveable = shelf.GetComponentInParent<Moveable>();
+        //if (moveable != null && moveable.HandleArea != null)
+        //    return input * moveSpeed;
+
+>>>>>>> Stashed changes
         shelf.Cast(direction, filter, hits, distance);
 
         foreach (var hit in hits)
