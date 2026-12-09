@@ -6,28 +6,32 @@ public class LevelManager : MonoBehaviour
 {
     public Collider2D LightGoal;
     public Collider2D ShadowGoal;
+    [SerializeField] private string nextSceneName = "";
 
     private List<Collider2D> overlaps = new();
 
-    private void OnTriggerStay2D(Collider2D other)
+    private void Update()
     {
-        if (!isActiveAndEnabled || !other.CompareTag("Player0"))
+        if (string.IsNullOrEmpty(nextSceneName))
             return;
 
         if (HasPlayer(LightGoal, "Player0") && HasPlayer(ShadowGoal, "Player1"))
         {
             enabled = false;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(nextSceneName);
         }
     }
 
     private bool HasPlayer(Collider2D goal, string playerTag)
     {
+        if (goal == null || !goal.isActiveAndEnabled)
+            return false;
         goal.Overlap(ContactFilter2D.noFilter, overlaps);
 
         foreach (var other in overlaps)
         {
-            if (other.CompareTag(playerTag))
+            var player = other.GetComponentInParent<PlayerControl>();
+            if (player != null && player.CompareTag(playerTag))
                 return true;
         }
 

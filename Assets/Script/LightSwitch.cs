@@ -14,12 +14,9 @@ public class LightSwitch : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         var enteringPlayer = collision.GetComponentInParent<PlayerControl>();
-
         if (enteringPlayer == null)
             return;
-
         playerControl = enteringPlayer;
-
         if (Hint != null)
             Hint.SetActive(true);
     }
@@ -29,9 +26,7 @@ public class LightSwitch : MonoBehaviour
         if (playerControl == null ||
             collision.GetComponentInParent<PlayerControl>() != playerControl)
             return;
-
         playerControl = null;
-
         if (Hint != null)
             Hint.SetActive(false);
     }
@@ -43,13 +38,10 @@ public class LightSwitch : MonoBehaviour
             if (playerControl.InteractPressed)
             {
                 SwitchOn = !SwitchOn;
-
                 if (Cover != null)
-                Cover.GetComponent<Animator>().SetBool("Open", SwitchOn);
-
+                    Cover.GetComponent<Animator>().SetBool("Open", SwitchOn);
                 if (Lamp != null)
-                Lamp.GetComponent<SpriteRenderer>().sprite = LampOpen;
-        
+                    Lamp.GetComponent<SpriteRenderer>().sprite = LampOpen;
                 foreach (GameObject light in Light)
                 {
                     if (light != null)
@@ -59,4 +51,3 @@ public class LightSwitch : MonoBehaviour
         }
     }
 }
-

@@ -15,12 +15,14 @@ public class ShadowTeleport : MonoBehaviour
         if (shadowPlayer == null)
             foreach (var candidate in FindObjectsByType<PlayerControl>(FindObjectsSortMode.None))
                 if (candidate.CompareTag("Player1")) { shadowPlayer = candidate; break; }
+
         bool ready = GetDestination(shadowPlayer) != null;
         if (Hint != null)
         {
             Hint.SetActive(ready);
             if (ready) Hint.transform.position = shadowPlayer.transform.position + Vector3.up * 3f;
         }
+
         if (ready && shadowPlayer.InteractPressed) TryTeleport(shadowPlayer);
     }
 
@@ -30,6 +32,7 @@ public class ShadowTeleport : MonoBehaviour
             FirstArea == null || SecondArea == null ||
             !FirstArea.isActiveAndEnabled || !SecondArea.isActiveAndEnabled) return null;
         if (player.TryGetComponent<PlayerJump>(out var jump) && jump.Height > 0f) return null;
+
         var feet = player.GetComponent<Collider2D>();
         if (feet == null) return null;
         if (FirstArea.OverlapPoint(feet.bounds.center)) return SecondArea;
@@ -41,17 +44,21 @@ public class ShadowTeleport : MonoBehaviour
     {
         var destination = GetDestination(player);
         if (destination == null) return false;
+
         var body = player.GetComponent<Rigidbody2D>();
         var feet = player.GetComponent<Collider2D>();
         if (body == null || feet == null) return false;
+
         Vector2 oldPosition = body.position;
         Vector2 centerOffset = (Vector2)feet.bounds.center - body.position;
         body.position = (Vector2)destination.bounds.center - centerOffset;
         Physics2D.SyncTransforms();
+
         feet.Overlap(new ContactFilter2D { useTriggers = true }, overlaps);
         foreach (var hit in overlaps)
         {
             if (hit.attachedRigidbody == body) continue;
+
             bool solid = !hit.isTrigger && hit.GetComponentInParent<PlayerControl>() == null &&
                          feet.Distance(hit).isOverlapped;
             if (hit.CompareTag("Light") || solid)
@@ -61,8 +68,9 @@ public class ShadowTeleport : MonoBehaviour
                 return false;
             }
         }
+
         body.linearVelocity = Vector2.zero;
-        if (GameAudio.Instance != null) GameAudio.Instance.Play(GameAudio.Instance.Teleport);
+        //if (GameAudio.Instance != null) GameAudio.Instance.Play(GameAudio.Instance.Teleport);
         return true;
     }
 

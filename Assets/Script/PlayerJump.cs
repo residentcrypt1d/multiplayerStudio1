@@ -18,7 +18,10 @@ public class PlayerJump : MonoBehaviour
     private void Update()
     {
         if (Height == 0f && GetComponent<PlayerControl>().JumpPressed)
+        {
             verticalSpeed = jumpSpeed;
+            GameAudio.Instance?.PlayJump(GetComponent<PlayerControl>());
+        }
     }
 
     public void Step()
