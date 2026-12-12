@@ -7,19 +7,36 @@ public class LevelManager : MonoBehaviour
     public Collider2D LightGoal;
     public Collider2D ShadowGoal;
     [SerializeField] private string nextSceneName = "";
+    [SerializeField] private GameObject lightEmpty, lightFilled, shadowEmpty, shadowFilled;
+    public bool CanExit { get; set; } = true;
 
     private List<Collider2D> overlaps = new();
 
+    public void ResetLevel()
+    {
+        if (!isActiveAndEnabled) return;
+        enabled = false;
+        SceneManager.LoadScene(gameObject.scene.buildIndex);
+    }
+
     private void Update()
     {
-        if (string.IsNullOrEmpty(nextSceneName))
-            return;
+        bool lightReady = HasPlayer(LightGoal, "Player0");
+        bool shadowReady = HasPlayer(ShadowGoal, "Player1");
+        ShowKey(lightEmpty, lightFilled, lightReady);
+        ShowKey(shadowEmpty, shadowFilled, shadowReady);
 
-        if (HasPlayer(LightGoal, "Player0") && HasPlayer(ShadowGoal, "Player1"))
+        if (CanExit && lightReady && shadowReady && !string.IsNullOrEmpty(nextSceneName))
         {
             enabled = false;
             SceneManager.LoadScene(nextSceneName);
         }
+    }
+
+    private static void ShowKey(GameObject empty, GameObject filled, bool ready)
+    {
+        if (empty != null && empty.activeSelf == ready) empty.SetActive(!ready);
+        if (filled != null && filled.activeSelf != ready) filled.SetActive(ready);
     }
 
     private bool HasPlayer(Collider2D goal, string playerTag)

@@ -14,9 +14,12 @@ public class TutorialGuide : MonoBehaviour
     [SerializeField] private GameObject lightMoveHint;
     [SerializeField] private GameObject shadowMoveHint;
     [SerializeField] private GameObject shadowJumpHint;
+    [SerializeField] private Moveable laundryBasket;
+    [SerializeField] private GameObject pushHint;
     private bool lightMoved, shadowMoved, jumpLesson, jumped;
     private bool wasAirborne;
-
+    private bool pushHintShown;
+    private Vector3 basketStart;
     private void Start()
     {
         foreach (var player in FindObjectsByType<PlayerControl>(FindObjectsSortMode.None))
@@ -31,7 +34,8 @@ public class TutorialGuide : MonoBehaviour
         lightMoveHint.SetActive(true);
         shadowMoveHint.SetActive(true);
         shadowJumpHint.SetActive(false);
-        if (Exit != null) Exit.enabled = false;
+        if (pushHint != null) pushHint.SetActive(false);
+        if (Exit != null) Exit.CanExit = false;
     }
 
     // Run after LightSwitch.Update, before PlayerControl checks safe ground in LateUpdate.
@@ -45,6 +49,21 @@ public class TutorialGuide : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (pushHint != null && !pushHintShown)
+        {
+            bool touching = laundryBasket != null && laundryBasket.Hint != null &&
+                            laundryBasket.Hint.activeInHierarchy;
+            if (touching && !pushHint.activeSelf)
+            {
+                basketStart = laundryBasket.transform.position;
+                pushHint.SetActive(true);
+            }
+            if (pushHint.activeSelf && (!touching || laundryBasket.transform.position != basketStart))
+            {
+                pushHint.SetActive(false);
+                pushHintShown = true;
+            }
+        }
         if (lightBody == null || shadowBody == null) return;
         if (!lightMoved && lightPlayer.MoveInput.sqrMagnitude > 0 && Vector2.Distance(lightStart, lightBody.position) > .03f)
         { lightMoved = true; lightMoveHint.SetActive(false); }
@@ -57,6 +76,6 @@ public class TutorialGuide : MonoBehaviour
         { jumped = true; shadowJumpHint.SetActive(false); }
         wasAirborne = airborne;
         if (Exit != null && MiddleSwitch != null && LampSwitch != null)
-            Exit.enabled = MiddleSwitch.SwitchOn && LampSwitch.SwitchOn;
+            Exit.CanExit = MiddleSwitch.SwitchOn && LampSwitch.SwitchOn;
     }
 }
