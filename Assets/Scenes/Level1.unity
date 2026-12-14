@@ -7091,7 +7091,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2319282573934329272, guid: f613e5e116c444e2f82e5126df4f9879, type: 3}
       propertyPath: shadowCheckpoint
-      value:
+      value: 
       objectReference: {fileID: 1151904462}
     - target: {fileID: 4101241866136781768, guid: f613e5e116c444e2f82e5126df4f9879, type: 3}
       propertyPath: m_Name
