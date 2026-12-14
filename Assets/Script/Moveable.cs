@@ -6,6 +6,8 @@ public class Moveable : MonoBehaviour
    public GameObject Hint;
    [Tooltip("Optional: only this handle area can start a pull. Leave empty for the original push behavior.")]
    public Collider2D HandleArea;
+   [SerializeField] private AudioClip grabSound, releaseSound;
+   private bool holdingHandle;
    public static readonly HashSet<Moveable> HandleTargets = new();
    private PlayerControl lightPlayer;
 
@@ -17,6 +19,7 @@ public class Moveable : MonoBehaviour
    private void OnDisable()
    {
        HandleTargets.Remove(this);
+       holdingHandle = false;
        if (HandleArea != null && Hint != null) Hint.SetActive(false);
    }
 
@@ -36,7 +39,14 @@ public class Moveable : MonoBehaviour
            foreach (var candidate in FindObjectsByType<PlayerControl>(FindObjectsSortMode.None))
                if (candidate.CompareTag("Player0")) { lightPlayer = candidate; break; }
        }
-       if (Hint != null) Hint.SetActive(CanPull(lightPlayer));
+       bool canPull = CanPull(lightPlayer);
+       if (Hint != null) Hint.SetActive(canPull);
+       bool holding = canPull && lightPlayer.InteractHeld;
+       if (holding != holdingHandle)
+       {
+           holdingHandle = holding;
+           GameAudio.Instance?.Play(holding ? grabSound : releaseSound);
+       }
    }
 
 private void OnCollisionEnter2D(Collision2D collision)

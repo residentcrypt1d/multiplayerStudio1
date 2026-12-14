@@ -567,7 +567,7 @@ GameObject:
   - component: {fileID: 7400000010}
   m_Layer: 0
   m_Name: ShadowKey
-  m_TagString: Untagged
+  m_TagString: Player1
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -617,9 +617,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingLayerID: -1374585779
+  m_SortingLayer: -1
+  m_SortingOrder: 25
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2144340963838490100, guid: 2c2d2d64fe8af4fad85fb510900d23da, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1797,6 +1797,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightSwitch
   Light:
   - {fileID: 1621824806}
+  - {fileID: 1971437164}
   SwitchOn: 0
   Cover: {fileID: 1303895780}
   Lamp: {fileID: 751950759}
@@ -3020,7 +3021,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 16
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: daf3134a9675d4d7ca261c11fcebbbfa, type: 3}
+  m_Sprite: {fileID: 1226584630170761254, guid: d21cfe960b15a7a43a871c862ede9ee3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4087,8 +4088,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1374585779
+  m_SortingLayer: -1
   m_SortingOrder: 20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: cc04f463d3b004e0db30d2cd97c6707f, type: 3}
@@ -5326,11 +5327,11 @@ GameObject:
   - component: {fileID: 7400000011}
   m_Layer: 0
   m_Name: LightKey
-  m_TagString: Untagged
+  m_TagString: Player0
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1971437165
 SpriteRenderer:
   serializedVersion: 2
@@ -5376,9 +5377,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 50
+  m_SortingLayerID: -1374585779
+  m_SortingLayer: -1
+  m_SortingOrder: 25
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3322630247095678736, guid: 4f5673d75f6ce4312a715c7eba5401dd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6242,6 +6243,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Moveable
   Hint: {fileID: 6000000023}
   HandleArea: {fileID: 6000000022}
+  grabSound: {fileID: 8300000, guid: d28e376fb8942f4439618f37f128f4d1, type: 3}
+  releaseSound: {fileID: 8300000, guid: c0b44372a8f604444b2b20d30010acfe, type: 3}
 --- !u!114 &6000000027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6390,6 +6393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9217ed820da412baf45cbfd98e39a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameAudio
+  LevelClear: {fileID: 8300000, guid: e2acb6a18d9a02f4b91b8e2bf54f0a3a, type: 3}
   JumpLight: {fileID: 8300000, guid: 6d011164490d16c4bac99c8fbc87b286, type: 3}
   JumpShadow: {fileID: 8300000, guid: cf58e914d106d6a4ca6c77e7c886d6f1, type: 3}
   DeathLight: {fileID: 8300000, guid: 8a66f8ea544720f42a74aa91dd75ad34, type: 3}
@@ -6449,9 +6453,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b90d6af360b648d6ba85053fe88708f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level
-  LightGoal: {fileID: 7400000010}
-  ShadowGoal: {fileID: 7400000011}
-  nextSceneName: 
+  LightGoal: {fileID: 7400000011}
+  ShadowGoal: {fileID: 7400000010}
+  nextSceneName: End Game
   lightEmpty: {fileID: 2135622728}
   lightFilled: {fileID: 854481048}
   shadowEmpty: {fileID: 776309305}
@@ -7076,7 +7080,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d8e36fe4c2546378bd52407a1d31fe4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelHints
-  hintDelay: 20
+  hintDelay: 15
   lightButton: {fileID: 7510000008}
   shadowButton: {fileID: 7500000008}
   steps:

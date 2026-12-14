@@ -6,6 +6,7 @@ public class GameAudio : MonoBehaviour
 {
     public static GameAudio Instance { get; private set; }
     public AudioClip JumpLight, JumpShadow, DeathLight, DeathShadow;
+    public AudioClip LevelClear;
     public AudioClip ButtonSwitch, BlindsOpen, BlindsClose, ShadowChange, Teleport, Rolling, Music;
     [Range(0f, 1f)] public float EffectsVolume = .7f;
     [Range(0f, 1f)] public float RollingVolume = .4f;
@@ -96,6 +97,20 @@ public class GameAudio : MonoBehaviour
     }
 
     public void PlayJump(PlayerControl player) => Play(player.CompareTag("Player1") ? JumpShadow : JumpLight);
+
+    public void PlayLevelClear()
+    {
+        if (LevelClear == null || !isActiveAndEnabled) return;
+        // The second key can load the next scene in this same frame.
+        var sound = new GameObject("Key collected");
+        DontDestroyOnLoad(sound);
+        var source = sound.AddComponent<AudioSource>();
+        source.spatialBlend = 0f;
+        source.volume = EffectsVolume;
+        source.clip = LevelClear;
+        source.Play();
+        Destroy(sound, LevelClear.length + .1f);
+    }
 
     public void PlayDeath(PlayerControl player)
     {

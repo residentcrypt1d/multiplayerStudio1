@@ -11,6 +11,7 @@ public class LevelManager : MonoBehaviour
     public bool CanExit { get; set; } = true;
 
     private List<Collider2D> overlaps = new();
+    private bool lightWasReady, shadowWasReady;
 
     public void ResetLevel()
     {
@@ -23,6 +24,10 @@ public class LevelManager : MonoBehaviour
     {
         bool lightReady = HasPlayer(LightGoal, "Player0");
         bool shadowReady = HasPlayer(ShadowGoal, "Player1");
+        if ((lightReady && !lightWasReady) || (shadowReady && !shadowWasReady))
+            GameAudio.Instance?.PlayLevelClear();
+        lightWasReady = lightReady;
+        shadowWasReady = shadowReady;
         ShowKey(lightEmpty, lightFilled, lightReady);
         ShowKey(shadowEmpty, shadowFilled, shadowReady);
 

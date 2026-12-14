@@ -49,7 +49,7 @@ public class TutorialGuide : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (pushHint != null && !pushHintShown)
+        if (lightMoved && pushHint != null && !pushHintShown)
         {
             bool touching = laundryBasket != null && laundryBasket.Hint != null &&
                             laundryBasket.Hint.activeInHierarchy;

@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class LevelHints : MonoBehaviour
 {
-    private enum Goal { SwitchOn, SwitchOff, Move, MoveIntoArea, ShadowLands, SwitchOnOnce }
+    private enum Goal { SwitchOn, SwitchOff, Move, MoveIntoArea, ShadowLands, SwitchOnOnce, ChangeShadowOnce }
 
     [System.Serializable]
     private class Step
@@ -13,6 +13,8 @@ public class LevelHints : MonoBehaviour
         [Tooltip("Position, rotate and scale the hand sprite in the Scene view.")]
         public Transform target;
         public LightSwitch trigger;
+        public ShadowManager shadowManager;
+        [System.NonSerialized] public ShadowManager.ShadowDirection initialDirection;
         public Collider2D area;
         public Collider2D movable;
         [System.NonSerialized] public Vector3 start;
@@ -22,6 +24,9 @@ public class LevelHints : MonoBehaviour
         {
             switch (goal)
             {
+                case Goal.ChangeShadowOnce:
+                    completed |= shadowManager != null && shadowManager.shadowDirection != initialDirection;
+                    return completed;
                 case Goal.SwitchOn: return trigger.SwitchOn;
                 case Goal.SwitchOnOnce:
                     // Closing the curtain later must not restart the opening step.
@@ -66,7 +71,10 @@ public class LevelHints : MonoBehaviour
                 shadowJump = player.GetComponent<PlayerJump>();
             }
         foreach (var step in steps)
+        {
+            if (step.shadowManager != null) step.initialDirection = step.shadowManager.shadowDirection;
             if (step.movable != null) step.start = step.movable.transform.position;
+        }
         lightButton.onClick.AddListener(Point);
         shadowButton.onClick.AddListener(Point);
         HideAll();

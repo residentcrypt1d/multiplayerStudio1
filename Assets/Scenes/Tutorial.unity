@@ -5084,6 +5084,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9217ed820da412baf45cbfd98e39a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameAudio
+  LevelClear: {fileID: 8300000, guid: e2acb6a18d9a02f4b91b8e2bf54f0a3a, type: 3}
   JumpLight: {fileID: 8300000, guid: 6d011164490d16c4bac99c8fbc87b286, type: 3}
   JumpShadow: {fileID: 8300000, guid: cf58e914d106d6a4ca6c77e7c886d6f1, type: 3}
   DeathLight: {fileID: 8300000, guid: 8a66f8ea544720f42a74aa91dd75ad34, type: 3}
@@ -6017,7 +6018,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d8e36fe4c2546378bd52407a1d31fe4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelHints
-  hintDelay: 20
+  hintDelay: 15
   lightButton: {fileID: 7510000008}
   shadowButton: {fileID: 7500000008}
   steps:
@@ -6036,7 +6037,7 @@ MonoBehaviour:
   - screen: 1
     goal: 0
     target: {fileID: 1853335168}
-    trigger: {fileID: 0}
+    trigger: {fileID: 108845381}
     area: {fileID: 0}
     movable: {fileID: 0}
 --- !u!1 &7700000000
